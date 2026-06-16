@@ -11,15 +11,15 @@ from graph import app
 
 
 def run(product_description: str) -> dict:
-    print("\n=== VSL Script Generator — Phase 2 ===\n")
+    print("\n=== VSL Script Generator ===\n")
+    print("Pipeline: Coordinator → Research → Audience & Offer → Script\n")
 
     initial_state = {
         "product_description": product_description,
-        "research": "",
-        "strategy": "",
-        "script": "",
-        "review": "",
-        "final_script": "",
+        "coordinator_brief": "",
+        "market_report": "",
+        "persuasion_brief": "",
+        "vsl_script": "",
     }
 
     result = app.invoke(initial_state)
@@ -28,24 +28,26 @@ def run(product_description: str) -> dict:
     outputs_dir = Path(__file__).parent / "outputs"
     outputs_dir.mkdir(exist_ok=True)
 
+    # Save the final VSL script as plain text
     script_path = outputs_dir / f"vsl_script_{timestamp}.txt"
-    script_path.write_text(result["final_script"], encoding="utf-8")
+    script_path.write_text(result["vsl_script"], encoding="utf-8")
 
+    # Save full pipeline output as JSON for inspection
     full_output_path = outputs_dir / f"vsl_full_{timestamp}.json"
     full_output = {
         "product_description": result["product_description"],
-        "research": _try_parse_json(result["research"]),
-        "strategy": _try_parse_json(result["strategy"]),
-        "review": _try_parse_json(result["review"]),
-        "final_script": result["final_script"],
+        "coordinator_brief": _try_parse_json(result["coordinator_brief"]),
+        "market_report": _try_parse_json(result["market_report"]),
+        "persuasion_brief": _try_parse_json(result["persuasion_brief"]),
+        "vsl_script": result["vsl_script"],
     }
     full_output_path.write_text(
         json.dumps(full_output, indent=2), encoding="utf-8"
     )
 
     print(f"\n=== Complete ===")
-    print(f"Final script saved to: {script_path}")
-    print(f"Full pipeline output saved to: {full_output_path}")
+    print(f"VSL script saved to:      {script_path}")
+    print(f"Full pipeline output:     {full_output_path}")
 
     return result
 

@@ -8,15 +8,16 @@ _PROMPT_PATH = Path(__file__).parent.parent / "prompts" / "script.txt"
 
 
 def script_node(state: VSLState) -> dict:
-    print("[Script] Writing VSL script...")
+    print("[Script] Writing conversion-focused VSL script...")
 
     client = anthropic.Anthropic()
     system_prompt = _PROMPT_PATH.read_text(encoding="utf-8")
 
     user_message = (
         f"Product Description:\n\n{state['product_description']}\n\n"
-        f"Market Research:\n\n{state['research']}\n\n"
-        f"Marketing Strategy:\n\n{state['strategy']}"
+        f"Coordinator Brief:\n\n{state['coordinator_brief']}\n\n"
+        f"Market Research Report:\n\n{state['market_report']}\n\n"
+        f"Persuasion Brief:\n\n{state['persuasion_brief']}"
     )
 
     with client.messages.stream(
@@ -32,5 +33,5 @@ def script_node(state: VSLState) -> dict:
         block.text for block in message.content if block.type == "text"
     )
 
-    print("[Script] Done.")
-    return {"script": script_text}
+    print("[Script] VSL script complete.")
+    return {"vsl_script": script_text}

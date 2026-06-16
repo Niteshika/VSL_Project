@@ -26,26 +26,35 @@ def test_full_pipeline():
 
     result = run(SAMPLE_PRODUCT)
 
-    assert result["research"], "Research output should not be empty"
-    assert result["strategy"], "Strategy output should not be empty"
-    assert result["script"], "Script output should not be empty"
-    assert result["review"], "Review output should not be empty"
-    assert result["final_script"], "Final script should not be empty"
+    assert result["coordinator_brief"], "Coordinator brief should not be empty"
+    assert result["market_report"], "Market report should not be empty"
+    assert result["persuasion_brief"], "Persuasion brief should not be empty"
+    assert result["vsl_script"], "VSL script should not be empty"
 
-    research = json.loads(result["research"])
-    assert "target_audience" in research
-    assert "pain_points" in research
-    assert isinstance(research["pain_points"], list)
+    coordinator = json.loads(result["coordinator_brief"])
+    assert "product_summary" in coordinator
+    assert "core_value_proposition" in coordinator
+    assert "research_assignment" in coordinator
+    assert "audience_offer_assignment" in coordinator
+    assert "script_assignment" in coordinator
 
-    strategy = json.loads(result["strategy"])
-    assert "big_promise" in strategy
-    assert "unique_mechanism" in strategy
+    market_report = json.loads(result["market_report"])
+    assert "competitors" in market_report
+    assert "customer_pain_points" in market_report
+    assert "market_positioning" in market_report
+    assert "objections" in market_report
+    assert "existing_solutions_tried" in market_report
 
-    review = json.loads(result["review"])
-    assert "score" in review
-    assert "issues" in review
-    assert "revised_script" in review
-    assert isinstance(review["score"], (int, float))
+    persuasion_brief = json.loads(result["persuasion_brief"])
+    assert "icp" in persuasion_brief
+    assert "core_desire" in persuasion_brief
+    assert "unique_mechanism" in persuasion_brief
+    assert "offer_structure" in persuasion_brief
+
+    vsl_script = result["vsl_script"]
+    for section in ["## HOOK", "## PROBLEM", "## AGITATION", "## SOLUTION",
+                    "## PROOF", "## OFFER", "## CTA"]:
+        assert section in vsl_script, f"VSL script missing section: {section}"
 
 
 def test_state_shape():
@@ -53,11 +62,10 @@ def test_state_shape():
 
     state: VSLState = {
         "product_description": "test",
-        "research": "",
-        "strategy": "",
-        "script": "",
-        "review": "",
-        "final_script": "",
+        "coordinator_brief": "",
+        "market_report": "",
+        "persuasion_brief": "",
+        "vsl_script": "",
     }
     assert state["product_description"] == "test"
 
