@@ -1,3 +1,8 @@
-anthropic
+groq
 langgraph
 python-dotenv
+tavily-python
+fastapi
+uvicorn
+pydantic
+google-genai

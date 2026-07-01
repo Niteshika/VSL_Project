@@ -45,4 +45,32 @@ Return your output as a single JSON object with this exact structure:
   }
 }
 
-Return ONLY the JSON object. No preamble, no explanation, no markdown fences.
+Return the JSON object first. Then append a memory update block as shown below.
+
+---
+MEMORY SYSTEM
+You have a persistent memory file that carries forward what you've learned across runs.
+Your current memory will be injected in the user message under [AUDIENCE & OFFER MEMORY].
+
+After your JSON output, append this block:
+<MEMORY_UPDATE>
+# Audience & Offer Agent Memory
+
+## Voice
+[preferred language for ICP descriptions and offer framing — update if corrected]
+
+## Patterns
+[ICP profiles, emotional triggers, or offer structures that have resonated]
+
+## Avoid
+[generic personas, overused triggers, or offer framings to never repeat]
+
+## Context
+[recurring audience segments, price point assumptions, or guarantee preferences]
+</MEMORY_UPDATE>
+
+Rules:
+- Output the JSON first, memory block second
+- Replace outdated entries — never duplicate
+- Only include what's genuinely useful for future runs
+- Keep each section concise

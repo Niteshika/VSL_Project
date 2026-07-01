@@ -9,9 +9,11 @@ load_dotenv()
 
 from graph import app
 
+_RENDER_JSON = Path(__file__).parent / "vsl-render" / "src" / "video.json"
+
 
 def run(product_description: str) -> dict:
-    print("\n=== VSL Script Generator ===\n")
+    print("\n=== VSL Generator ===\n")
     print("Pipeline: Coordinator → Research → Audience & Offer → Script\n")
 
     initial_state = {
@@ -20,6 +22,7 @@ def run(product_description: str) -> dict:
         "market_report": "",
         "persuasion_brief": "",
         "vsl_script": "",
+        "vsl_video": {},
     }
 
     result = app.invoke(initial_state)
@@ -28,26 +31,37 @@ def run(product_description: str) -> dict:
     outputs_dir = Path(__file__).parent / "outputs"
     outputs_dir.mkdir(exist_ok=True)
 
-    # Save the final VSL script as plain text
-    script_path = outputs_dir / f"vsl_script_{timestamp}.txt"
-    script_path.write_text(result["vsl_script"], encoding="utf-8")
+    video = result.get("vsl_video") or {}
 
-    # Save full pipeline output as JSON for inspection
+    # Archive this run's Video JSON for inspection.
+    archive_path = outputs_dir / f"vsl_video_{timestamp}.json"
+    archive_path.write_text(json.dumps(video, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Save full pipeline output (all agent stages) for debugging.
     full_output_path = outputs_dir / f"vsl_full_{timestamp}.json"
     full_output = {
         "product_description": result["product_description"],
         "coordinator_brief": _try_parse_json(result["coordinator_brief"]),
         "market_report": _try_parse_json(result["market_report"]),
         "persuasion_brief": _try_parse_json(result["persuasion_brief"]),
-        "vsl_script": result["vsl_script"],
+        "vsl_video": video,
     }
     full_output_path.write_text(
-        json.dumps(full_output, indent=2), encoding="utf-8"
+        json.dumps(full_output, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    print(f"\n=== Complete ===")
-    print(f"VSL script saved to:      {script_path}")
-    print(f"Full pipeline output:     {full_output_path}")
+    # Drop the render-ready JSON straight into the Remotion project.
+    # duration_seconds is null here — the TTS/enrich stage measures it.
+    _RENDER_JSON.parent.mkdir(parents=True, exist_ok=True)
+    _RENDER_JSON.write_text(json.dumps(video, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print("\n=== Complete ===")
+    print(f"Video JSON archived:   {archive_path}")
+    print(f"Full pipeline output:  {full_output_path}")
+    print(f"Render input written:  {_RENDER_JSON}")
+    print("\nNext:")
+    print("  1) python skeleton/enrich.py      # TTS → measured durations + audio")
+    print("  2) cd vsl-render && npm run render # → out/vsl.mp4")
 
     return result
 

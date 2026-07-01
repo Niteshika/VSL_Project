@@ -1,13 +1,31 @@
+# Python
 .env
-.claude/
+.env.*
+!.env.example
+!.env.local.example
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
-outputs/
-!outputs/.gitkeep
-venv/
-.venv/
 *.egg-info/
 dist/
 build/
+venv/
+.venv/
+
+# Pipeline outputs
+outputs/
+!outputs/.gitkeep
+
+# Memory backups (auto-written before each overwrite)
+memory/*.md.bak
+
+# IDE
+.claude/
+
+# Next.js (vsl-frontend)
+vsl-frontend/.env.local
+vsl-frontend/.next/
+vsl-frontend/node_modules/
+vsl-frontend/out/
+vsl-frontend/.vercel/

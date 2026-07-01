@@ -1,0 +1,114 @@
+{
+  "id": "vsl-20260702_000446",
+  "title": "Unlock Your Productivity with FocusFlow",
+  "source_product_description": "FocusFlow — an AI daily planner for freelancers that time-blocks your calendar around your energy levels, deadlines, and priorities.",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "slides": [
+    {
+      "id": "hook",
+      "index": 0,
+      "voiceover": "Imagine having an extra hour every day to focus on the work that truly matters, without sacrificing your well-being or freedom. That's what happens when you align your schedule with your natural energy patterns.",
+      "headline": "Work with Your Energy",
+      "subhead": null,
+      "bullets": [],
+      "background": "#4567b7",
+      "transition": "fade",
+      "duration_seconds": 13.771,
+      "audio_path": "audio/hook.wav"
+    },
+    {
+      "id": "problem",
+      "index": 1,
+      "voiceover": "As a freelancer, you know how hard it is to manage your time and tasks effectively. Traditional productivity systems don't account for your unique energy patterns and work style, leaving you feeling overwhelmed and stuck.",
+      "headline": "Stuck in Productivity Limbo",
+      "subhead": null,
+      "bullets": [],
+      "background": "#343a40",
+      "transition": "slide-left",
+      "duration_seconds": 12.651,
+      "audio_path": "audio/problem.wav"
+    },
+    {
+      "id": "agitation",
+      "index": 2,
+      "voiceover": "The consequences of not having a personalized productivity system are real. You miss deadlines, sacrifice your well-being, and struggle to grow your business. It's time to break free from the cycle of frustration and overwhelm.",
+      "headline": "The High Cost of Inefficiency",
+      "subhead": null,
+      "bullets": [],
+      "background": "#2f4f7f",
+      "transition": "zoom",
+      "duration_seconds": 13.931,
+      "audio_path": "audio/agitation.wav"
+    },
+    {
+      "id": "solution",
+      "index": 3,
+      "voiceover": "FocusFlow is the solution you've been searching for. Our AI-powered daily planner adapts to your unique energy patterns and schedule, ensuring you're always working at your best.",
+      "headline": "Introducing FocusFlow",
+      "subhead": "AI-Powered Productivity for Freelancers",
+      "bullets": [],
+      "background": "#8bc34a",
+      "transition": "fade",
+      "duration_seconds": 11.451,
+      "audio_path": "audio/solution.wav"
+    },
+    {
+      "id": "mechanism",
+      "index": 4,
+      "voiceover": "Our AI-powered time-blocking and energy-based scheduling technology sets us apart from other productivity tools. By understanding your energy patterns and schedule, we can optimize your day for maximum productivity and efficiency.",
+      "headline": "The Science Behind FocusFlow",
+      "subhead": "AI-Powered Energy-Based Scheduling",
+      "bullets": [],
+      "background": "#64b5f6",
+      "transition": "slide-left",
+      "duration_seconds": 12.4,
+      "audio_path": "audio/mechanism.wav"
+    },
+    {
+      "id": "proof",
+      "index": 5,
+      "voiceover": "Don't just take our word for it. Thousands of freelancers have already experienced the benefits of FocusFlow, reporting increased productivity, reduced stress, and improved work-life balance.",
+      "headline": "Real Results from Real Users",
+      "subhead": null,
+      "bullets": [
+        "25% increase in productivity",
+        "30% reduction in stress",
+        "90% satisfaction rate"
+      ],
+      "background": "#4caf50",
+      "transition": "zoom",
+      "duration_seconds": 10.4,
+      "audio_path": "audio/proof.wav"
+    },
+    {
+      "id": "offer",
+      "index": 6,
+      "voiceover": "So what do you get with FocusFlow? Our core offer includes access to our AI-powered daily planner, personalized energy-based scheduling, and a 30-day money-back guarantee. Normally $297 per year, we're offering a limited-time discount of $197 per year.",
+      "headline": "Unlock Your Productivity Today",
+      "subhead": "Limited-Time Offer: $197/yr",
+      "bullets": [
+        "AI-Powered Daily Planner",
+        "Personalized Energy-Based Scheduling",
+        "30-Day Money-Back Guarantee"
+      ],
+      "background": "#ffc107",
+      "transition": "fade",
+      "duration_seconds": 15.2,
+      "audio_path": "audio/offer.wav"
+    },
+    {
+      "id": "cta",
+      "index": 7,
+      "voiceover": "Don't wait any longer to unlock your full potential. Sign up for FocusFlow today and start experiencing the benefits of a personalized productivity system. Click the link below to get started.",
+      "headline": "Get Started with FocusFlow",
+      "subhead": null,
+      "bullets": [],
+      "background": "#8bc34a",
+      "transition": "slide-left",
+      "duration_seconds": 12.4,
+      "audio_path": "audio/cta.wav"
+    }
+  ]
+}

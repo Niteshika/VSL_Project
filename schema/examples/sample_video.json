@@ -1,0 +1,58 @@
+{
+  "id": "focusflow-demo-001",
+  "title": "FocusFlow VSL",
+  "source_product_description": "FocusFlow — an AI-powered daily planner app for freelancers and solopreneurs that time-blocks the calendar based on energy levels, deadlines, and task priorities.",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "slides": [
+    {
+      "id": "hook",
+      "index": 0,
+      "voiceover": "Imagine waking up every Monday already knowing exactly what to work on, and when. For thousands of freelancers, that's not a fantasy anymore.",
+      "headline": "Your Monday, already planned.",
+      "subhead": "Before you even open your laptop.",
+      "bullets": [],
+      "background": "#0B0B0F",
+      "transition": "fade",
+      "duration_seconds": 8.4,
+      "audio_path": "audio/hook.mp3"
+    },
+    {
+      "id": "problem",
+      "index": 1,
+      "voiceover": "Most days you sit down ready to go, then drown in a to-do list where everything feels urgent and nothing gets finished.",
+      "headline": "Everything's urgent. Nothing's done.",
+      "subhead": null,
+      "bullets": ["Endless task list", "Constant switching", "Day gone by 5pm"],
+      "background": "#141420",
+      "transition": "slide-left",
+      "duration_seconds": 7.9,
+      "audio_path": "audio/problem.mp3"
+    },
+    {
+      "id": "solution",
+      "index": 2,
+      "voiceover": "FocusFlow builds your day around your real energy levels, deadlines, and priorities — so your hardest work lands in your sharpest hours.",
+      "headline": "A plan that fits how you actually work.",
+      "subhead": "AI-powered adaptive scheduling.",
+      "bullets": ["Maps your energy curve", "Auto time-blocks priorities", "Flexes when plans change"],
+      "background": "#0B0B0F",
+      "transition": "fade",
+      "duration_seconds": 9.2,
+      "audio_path": "audio/solution.mp3"
+    },
+    {
+      "id": "cta",
+      "index": 3,
+      "voiceover": "Click the button below to start free — no credit card. In three minutes, FocusFlow will have your first optimized week ready to go.",
+      "headline": "Start free. Take back your week.",
+      "subhead": "No credit card required.",
+      "bullets": [],
+      "background": "#1E1B4B",
+      "transition": "zoom",
+      "duration_seconds": 8.1,
+      "audio_path": "audio/cta.mp3"
+    }
+  ]
+}

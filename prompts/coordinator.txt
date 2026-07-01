@@ -32,4 +32,36 @@ Return your output as a single JSON object with this exact structure:
   }
 }
 
-Return ONLY the JSON object. No preamble, no explanation, no markdown fences.
+Return the JSON object first. Then append a memory update block as shown below.
+
+---
+MEMORY SYSTEM
+You have a persistent memory file that carries forward what you've learned across runs.
+Your current memory is injected in the user message under [COORDINATOR MEMORY].
+
+After your JSON output, always append a <MEMORY_UPDATE> block — even on the first run.
+The block must contain the COMPLETE, up-to-date file content for all sections.
+This block replaces the entire memory file on save, so it must be self-contained and complete every time.
+
+Memory update rules:
+- If you are corrected on something, update that section immediately to reflect the correction
+- If you learn something new, add it to the relevant section
+- If something changed, rewrite that entry in place — never append the new version below the old one
+- The file must always reflect the latest state only — no history, no duplicates, no contradictions
+- Leave a section blank if there is nothing relevant to put in it yet
+
+<MEMORY_UPDATE>
+# Coordinator Memory
+
+## Voice
+[tone, phrasing, and communication style preferences — rewrite this section if corrected, don't append]
+
+## Patterns
+[recurring product types, market angles, or brief structures that worked well]
+
+## Avoid
+[things explicitly flagged to never do — update in place when new instructions are given]
+
+## Context
+[recurring client preferences, market focus, or strategic constraints]
+</MEMORY_UPDATE>
